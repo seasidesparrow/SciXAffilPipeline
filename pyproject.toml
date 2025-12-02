@@ -1,11 +1,11 @@
 [project]
 name = "SciXTEMPLATE"
 version = "0.0.1"
-description = "The primary TEMPLATE unit for the new NASA Science Explorer (NASA SciX) backoffice architecture"
-authors = [{ name = "First Last", email = "name@domain.root"}]
+description = "The primary affiliation augmentation unit for the new NASA Science Explorer (NASA SciX) backoffice architecture"
+authors = [{ name = "Matthew Templeton", email = "adshelp@cfa.harvard.edu"}]
 license = { text = "GPL-3.0" }
 readme = "README.md"
-#repository = "https://github.com/adsabs/SciXTEMPLATEPipeline"
+#repository = "https://github.com/adsabs/SciXAffilsPipeline"
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
     "Intended Audience :: Developers",
@@ -23,7 +23,6 @@ dependencies = [
     'fastavro==1.7.2',
     'avro==1.11.1',
     'redis==4.5.4',
-    'adsingestp @ git+https://github.com/adsabs/ADSIngestParser.git@b1b18900e5c70b0c3f044443bed53b53c73942f4',
     'alembic==1.8.1',
     'sqlalchemy==2.0.21',
     'psycopg2==2.9.5',
@@ -32,12 +31,13 @@ dependencies = [
     'python-dateutil==2.8.1',
     'requests==2.29.0',
     'SciXPipelineUtils @ git+https://github.com/adsabs/SciXPipelineUtils.git@04776d498e3b9c87149c62dcb5a20d0dc9cf7851',
+    'ADSIngestParser @ git+https://github.com/adsabs/ADSIngestParser.git@6770d18e85f905ce006466b53050c9aea8af14d9',
     'sphinx-rtd-theme',
-
+    'SciXAffil @ git+https://github.com/adsabs/SciXAffil.git',
 ]
 
 [project.urls]
-Source = "https://github.com/adsabs/SciXTEMPLATEPipeline"
+Source = "https://github.com/adsabs/SciXAffilPipeline"
 
 [project.optional-dependencies]
 dev = [
