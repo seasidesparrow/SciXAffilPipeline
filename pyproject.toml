@@ -1,5 +1,5 @@
 [project]
-name = "SciXTEMPLATE"
+name = "SciXAffil"
 version = "0.0.1"
 description = "The primary affiliation augmentation unit for the new NASA Science Explorer (NASA SciX) backoffice architecture"
 authors = [{ name = "Matthew Templeton", email = "adshelp@cfa.harvard.edu"}]
@@ -15,7 +15,7 @@ classifiers = [
 ]
 
 packages = [
-    "SciXTEMPLATE",
+    "SciXAffil",
 ]
 
 dependencies = [
@@ -31,9 +31,7 @@ dependencies = [
     'python-dateutil==2.8.1',
     'requests==2.29.0',
     'SciXPipelineUtils @ git+https://github.com/adsabs/SciXPipelineUtils.git@04776d498e3b9c87149c62dcb5a20d0dc9cf7851',
-    'ADSIngestParser @ git+https://github.com/adsabs/ADSIngestParser.git@6770d18e85f905ce006466b53050c9aea8af14d9',
     'sphinx-rtd-theme',
-    'SciXAffil @ git+https://github.com/adsabs/SciXAffil.git',
 ]
 
 [project.urls]
@@ -63,17 +61,17 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-addopts = "--cov=SciXTEMPLATE/TEMPLATE --cov=SciXTEMPLATE/API --cov-report=term-missing"
+addopts = "--cov=SciXAffil/Affil --cov=SciXAffil/API --cov-report=term-missing"
 cache_dir = ".tmp/"
 testpaths = [
-    "SciXTEMPLATE/tests",
+    "SciXAffil/tests",
 ]
 pythonpath = [
-    "SciXTEMPLATE/",
+    "SciXAffil/",
 ]
 
 [tool.coverage.run]
-data_file = "SciXTEMPLATE/.coverage"
+data_file = "SciXAffil/.coverage"
 
 [tool.coverage.report]
 skip_empty = true
@@ -81,7 +79,7 @@ skip_covered = true
 
 [tool.isort]
 profile = "black"
-known_first_party = ["TEMPLATE", "API", "tests",]
+known_first_party = ["Affil", "API", "tests",]
 
 [tool.black]
 line-length = 99 # override black's default line-length
