@@ -1,4 +1,4 @@
-SciXTEMPLATE.TEMPLATE package
+SciXAffil.Affil package
 =============================
 
 Subpackages
@@ -7,31 +7,31 @@ Subpackages
 .. toctree::
    :maxdepth: 4
 
-   SciXTEMPLATE.TEMPLATE.base
+   SciXAffil.Affil.base
 
 Submodules
 ----------
 
-SciXTEMPLATE.TEMPLATE.db module
+SciXAffil.Affil.db module
 -------------------------------
 
-.. automodule:: SciXTEMPLATE.TEMPLATE.db
+.. automodule:: SciXAffil.Affil.db
    :members:
    :undoc-members:
    :show-inheritance:
 
-SciXTEMPLATE.TEMPLATE.models module
+SciXAffil.Affil.models module
 -----------------------------------
 
-.. automodule:: SciXTEMPLATE.TEMPLATE.models
+.. automodule:: SciXAffil.Affil.models
    :members:
    :undoc-members:
    :show-inheritance:
 
-SciXTEMPLATE.TEMPLATE.template module
+SciXAffil.Affil.template module
 -------------------------------------
 
-.. automodule:: SciXTEMPLATE.TEMPLATE.template
+.. automodule:: SciXAffil.Affil.template
    :members:
    :undoc-members:
    :show-inheritance:
@@ -39,7 +39,7 @@ SciXTEMPLATE.TEMPLATE.template module
 Module contents
 ---------------
 
-.. automodule:: SciXTEMPLATE.TEMPLATE
+.. automodule:: SciXAffil.Affil
    :members:
    :undoc-members:
    :show-inheritance:

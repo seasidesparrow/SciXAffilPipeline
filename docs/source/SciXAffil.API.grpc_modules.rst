@@ -1,13 +1,13 @@
-SciXTEMPLATE.API.grpc\_modules package
+SciXAffil.API.grpc\_modules package
 ======================================
 
 Submodules
 ----------
 
-SciXTEMPLATE.API.grpc\_modules.template\_grpc module
+SciXAffil.API.grpc\_modules.template\_grpc module
 ----------------------------------------------------
 
-.. automodule:: SciXTEMPLATE.API.grpc_modules.template_grpc
+.. automodule:: SciXAffil.API.grpc_modules.template_grpc
    :members:
    :undoc-members:
    :show-inheritance:
@@ -15,7 +15,7 @@ SciXTEMPLATE.API.grpc\_modules.template\_grpc module
 Module contents
 ---------------
 
-.. automodule:: SciXTEMPLATE.API.grpc_modules
+.. automodule:: SciXAffil.API.grpc_modules
    :members:
    :undoc-members:
    :show-inheritance:

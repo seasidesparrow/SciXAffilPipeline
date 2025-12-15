@@ -7,12 +7,12 @@ Setting Up a Development Environment
 
 
 
-.. image:: https://github.com/adsabs/SciXTemplatePipeline/actions/workflows/python_actions.yml/badge.svg
-   :target: https://github.com/adsabs/SciXTemplatePipeline/actions/workflows/python_actions.yml
+.. image:: https://github.com/adsabs/SciXAffilPipeline/actions/workflows/python_actions.yml/badge.svg
+   :target: https://github.com/adsabs/SciXAffilPipeline/actions/workflows/python_actions.yml
    :alt: Python CI actions
 
-.. image:: https://coveralls.io/repos/github/adsabs/SciXTemplatePipeline/badge.svg?branch=main
-   :target: https://coveralls.io/github/adsabs/SciXTemplatePipeline?branch=main
+.. image:: https://coveralls.io/repos/github/adsabs/SciXAffilPipeline/badge.svg?branch=main
+   :target: https://coveralls.io/github/adsabs/SciXAffilPipeline?branch=main
    :alt: Coverage Status
 
 
@@ -81,7 +81,7 @@ The following can also be helpful:
 * kafka-ui
 * pgadmin
 
-Next, we need to copy config.py to local_config.py and update the environment variables to point to reflect the values of the local environment. For postgres, we will need a database to store data. We will also need an S3 bucket created either on AWS or locally on a minIO instance. We will also need to create Pipeline input and output topics which can be done either through python or by using the kafka-ui. The relevant AVRO schemas from SciXTEMPLATE/AVRO_schemas/ must also be added to the schema registry using either python or the UI.
+Next, we need to copy config.py to local_config.py and update the environment variables to point to reflect the values of the local environment. For postgres, we will need a database to store data. We will also need an S3 bucket created either on AWS or locally on a minIO instance. We will also need to create Pipeline input and output topics which can be done either through python or by using the kafka-ui. The relevant AVRO schemas from SciXAffil/AVRO_schemas/ must also be added to the schema registry using either python or the UI.
 
 Launching The Pipeline
 ----------------------
@@ -93,34 +93,34 @@ All SciX Pipelines require librdkafka be installed. The source can be found here
    git clone https://github.com/edenhill/librdkafka
    cd librdkafka && ./configure && make && make install && ldconfig
 
-To launch the pipeline, the following commands need to be run within the SciXTEMPLATE/ directory
+To launch the pipeline, the following commands need to be run within the SciXAffil/ directory
 
 .. code-block:: bash
 
    #Start gRPC API
-   python3 run.py TEMPLATE_API
-   #Start TEMPLATE pipeline consumer and producer
-   python3 run.py TEMPLATE_APP
+   python3 run.py Affil_API
+   #Start Affil pipeline consumer and producer
+   python3 run.py Affil_APP
 
 Sending commands to the gRPC API
 ================================
 
-Currently, there are two methods that have been defined in the API for interacting with the TEMPLATE Pipeline.
+Currently, there are two methods that have been defined in the API for interacting with the Affil Pipeline.
 
 
-* ``TEMPLATE_INIT``\ : Initialize a job with given job_args passed into the script as a JSON.
-* ``TEMPLATE_MONITOR``\ : Queries the status of a job with a given :raw-html-m2r:`<job_id>`
+* ``Affil_INIT``\ : Initialize a job with given job_args passed into the script as a JSON.
+* ``Affil_MONITOR``\ : Queries the status of a job with a given :raw-html-m2r:`<job_id>`
 
 Additionally, calling either command with --persistence will open a persistent connection that streams updates for the specificed job.
 
 .. code-block:: bash
 
-   #This command tells the server to initialize a job by adding a message to the TEMPLATE Topic
-   python3 API/template_client.py TEMPLATE_INIT --task "SYMBOL1" --task_args '{"ingest_type": "", "daterange": "YYYY-MM-DD"}'
+   #This command tells the server to initialize a job by adding a message to the Affil Topic
+   python3 API/template_client.py Affil_INIT --task "SYMBOL1" --task_args '{"ingest_type": "", "daterange": "YYYY-MM-DD"}'
    #This command asks the server to check on the current status of a job with <job_id>
-   python3 API/template_client.py TEMPLATE_MONITOR --job_id '<job_id>'
+   python3 API/template_client.py Affil_MONITOR --job_id '<job_id>'
 
 Maintainers
 -----------
 
-First Last
+Matthew Templeton

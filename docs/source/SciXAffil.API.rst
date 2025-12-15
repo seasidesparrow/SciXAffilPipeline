@@ -1,4 +1,4 @@
-SciXTEMPLATE.API package
+SciXAffil.API package
 ========================
 
 Subpackages
@@ -7,23 +7,23 @@ Subpackages
 .. toctree::
    :maxdepth: 4
 
-   SciXTEMPLATE.API.grpc_modules
+   SciXAffil.API.grpc_modules
 
 Submodules
 ----------
 
-SciXTEMPLATE.API.template\_client module
+SciXAffil.API.template\_client module
 ----------------------------------------
 
-.. automodule:: SciXTEMPLATE.API.template_client
+.. automodule:: SciXAffil.API.template_client
    :members:
    :undoc-members:
    :show-inheritance:
 
-SciXTEMPLATE.API.template\_server module
+SciXAffil.API.template\_server module
 ----------------------------------------
 
-.. automodule:: SciXTEMPLATE.API.template_server
+.. automodule:: SciXAffil.API.template_server
    :members:
    :undoc-members:
    :show-inheritance:
@@ -31,7 +31,7 @@ SciXTEMPLATE.API.template\_server module
 Module contents
 ---------------
 
-.. automodule:: SciXTEMPLATE.API
+.. automodule:: SciXAffil.API
    :members:
    :undoc-members:
    :show-inheritance:

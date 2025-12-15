@@ -1,4 +1,4 @@
-.. SciXTemplatePipeline documentation master file, created by
+.. SciXAffilPipeline documentation master file, created by
    sphinx-quickstart on Tue May  2 15:24:55 2023.
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
@@ -7,17 +7,17 @@ The gRPC Backend
 ====================================
 
 
-.. image:: https://github.com/adsabs/SciXTemplatePipeline/actions/workflows/python_actions.yml/badge.svg
-   :target: https://github.com/adsabs/SciXTemplatePipeline/actions/workflows/python_actions.yml
+.. image:: https://github.com/adsabs/SciXAffilPipeline/actions/workflows/python_actions.yml/badge.svg
+   :target: https://github.com/adsabs/SciXAffilPipeline/actions/workflows/python_actions.yml
    :alt: Python CI actions
 
-.. image:: https://coveralls.io/repos/github/adsabs/SciXTemplatePipeline/badge.svg?branch=main
-   :target: https://coveralls.io/github/adsabs/SciXTemplatePipeline?branch=main
+.. image:: https://coveralls.io/repos/github/adsabs/SciXAffilPipeline/badge.svg?branch=main
+   :target: https://coveralls.io/github/adsabs/SciXAffilPipeline?branch=main
    :alt: Coverage Status
 
 
 
-The Template gRPC API
+The Affil gRPC API
 ---------------------------------
 
 Because we are using ``AVRO`` instead of ``protobufs``, we cannot take advantage of the automatic API generation that ``gRPC`` offers. To help defray some of the cost of manually creating the API code, we have included some boilerplate code that initializes an ``INIT`` method, as well as a ``MONITOR`` method.
@@ -26,50 +26,50 @@ The API classes live in ``grpc_modules/template_grpc.py`` Each endpoint needs a 
 
 .. code-block:: python
 
-   class TemplateInitStub(object):
-      """The Stub for connecting to the Template init service."""
+   class AffilInitStub(object):
+      """The Stub for connecting to the Affil init service."""
       def __init__(self, channel, avroserialhelper):
          """Constructor.
          Args
          channel A grpc.Channel.
          """
-         self.initTemplate = channel.unary_stream(
-            "/templateaapi.TemplateInit/initTemplate",
+         self.initAffil = channel.unary_stream(
+            "/templateaapi.AffilInit/initAffil",
             request_serializer=avroserialhelper.avro_serializer,
             response_deserializer=avroserialhelper.avro_deserializer,
          )
 
 .. code-block:: python
 
-   class TemplateInitServicer(object):
-      """The servicer definition for initiating jobs with the Template pipeline."""
-      def initTemplate(self, request, context):
+   class AffilInitServicer(object):
+      """The servicer definition for initiating jobs with the Affil pipeline."""
+      def initAffil(self, request, context):
          context.set_code(grpc.StatusCode.UNIMPLEMENTED)
          context.set_details("Method not implemented!")
          raise NotImplementedError("Method not implemented!")
 
 .. code-block:: python
 
-   def add_TemplateInitServicer_to_server(servicer, server, avroserialhelper):
+   def add_AffilInitServicer_to_server(servicer, server, avroserialhelper):
       """The actual methods for sending and receiving RPC calls."""
       rpc_method_handlers = {
-         "initTemplate": grpc.unary_stream_rpc_method_handler(
-               servicer.initTemplate,
+         "initAffil": grpc.unary_stream_rpc_method_handler(
+               servicer.initAffil,
                request_deserializer=avroserialhelper.avro_deserializer,
                response_serializer=avroserialhelper.avro_serializer,
          ),
       }
       generic_handler = grpc.method_handlers_generic_handler(
-         "templateaapi.TemplateInit", rpc_method_handlers
+         "templateaapi.AffilInit", rpc_method_handlers
       )
       server.add_generic_rpc_handlers((generic_handler,))
 
 .. code-block:: python
 
-   class TemplateInit(object):
-      """The definition of the Template gRPC API and stream connections."""
+   class AffilInit(object):
+      """The definition of the Affil gRPC API and stream connections."""
       @staticmethod
-      def initTemplate(
+      def initAffil(
          request,
          target,
          options=(),
@@ -84,7 +84,7 @@ The API classes live in ``grpc_modules/template_grpc.py`` Each endpoint needs a 
          return grpc.experimental.unary_stream(
                request,
                target,
-               "/templateaapi.TemplateInit/initTemplate",
+               "/templateaapi.AffilInit/initAffil",
                options,
                channel_credentials,
                insecure,

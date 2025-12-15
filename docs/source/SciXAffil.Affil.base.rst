@@ -1,10 +1,10 @@
-SciXTEMPLATE.TEMPLATE.base package
+SciXAffil.Affil.base package
 ==================================
 
 Module contents
 ---------------
 
-.. automodule:: SciXTEMPLATE.TEMPLATE.base
+.. automodule:: SciXAffil.Affil.base
    :members:
    :undoc-members:
    :show-inheritance:
