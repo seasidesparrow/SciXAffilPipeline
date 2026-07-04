@@ -36,13 +36,13 @@ class gRPC_status(Base):
     timestamp = Column(DateTime)
 
 
-class TEMPLATE_record(Base):
+class SciXAffil_record(Base):
     """
-    ArXiV records table
+    Augmented Affiliation records
     table containing the relevant information for harvested arxiv records.
     """
 
-    __tablename__ = "TEMPLATE_records"
+    __tablename__ = "SciXAffil_records"
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     s3_key = Column(String)
     date = Column(DateTime)

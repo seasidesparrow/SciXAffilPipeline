@@ -8,7 +8,7 @@ Create Date: 2022-11-02 11:58:51.077956
 import sqlalchemy as sa
 from alembic import op
 
-import TEMPLATE.models as models
+import SciXAffil.models as models
 
 # revision identifiers, used by Alembic.
 revision = "6bfebb4af6ba"

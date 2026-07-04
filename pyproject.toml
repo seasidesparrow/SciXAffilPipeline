@@ -1,6 +1,6 @@
 [project]
 name = "SciXAffil"
-version = "0.0.1"
+version = "1.0.0"
 description = "The primary affiliation augmentation unit for the new NASA Science Explorer (NASA SciX) backoffice architecture"
 authors = [{ name = "Matthew Templeton", email = "adshelp@cfa.harvard.edu"}]
 license = { text = "GPL-3.0" }
@@ -31,6 +31,7 @@ dependencies = [
     'python-dateutil==2.8.1',
     'requests==2.29.0',
     'SciXPipelineUtils @ git+https://github.com/adsabs/SciXPipelineUtils.git@04776d498e3b9c87149c62dcb5a20d0dc9cf7851',
+    'affildb @ git+https://github.com/adsabs/ADSAffilDB.git@v1.0.0',
     'sphinx-rtd-theme',
 ]
 
